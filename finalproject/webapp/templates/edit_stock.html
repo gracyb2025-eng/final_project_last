@@ -1,0 +1,85 @@
+{% extends 'base_stock.html' %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+  <h2>Edit Stock Item</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Item Name</label>
+      <select class="form-select" name="item_name">
+  <option value="Cement CEM II/N" {% if stock.item_name == "Cement CEM II/N" %}selected{% endif %}>Cement CEM II/N</option>
+  <option value="Cement CEM III/N" {% if stock.item_name == "Cement CEM III/N" %}selected{% endif %}>Cement CEM III/N</option>
+  <option value="Iron Bar 10mm" {% if stock.item_name == "Iron Bar 10mm" %}selected{% endif %}>Iron Bar 10mm</option>
+  <option value="Iron Bar 12mm" {% if stock.item_name == "Iron Bar 12mm" %}selected{% endif %}>Iron Bar 12mm</option>
+  <option value="Iron Bar 16mm" {% if stock.item_name == "Iron Bar 16mm" %}selected{% endif %}>Iron Bar 16mm</option>
+  <option value="Nails 1 inch" {% if stock.item_name == "Nails 1 inch" %}selected{% endif %}>Nails 1 inch</option>
+  <option value="Nails 3 inch" {% if stock.item_name == "Nails 3 inch" %}selected{% endif %}>Nails 3 inch</option>
+  <option value="Nails 4 inch" {% if stock.item_name == "Nails 4 inch" %}selected{% endif %}>Nails 4 inch</option>
+  <option value="Nails 5 inch" {% if stock.item_name == "Nails 5 inch" %}selected{% endif %}>Nails 5 inch</option>
+  <option value="Roofing Nails (5kg)" {% if stock.item_name == "Roofing Nails (5kg)" %}selected{% endif %}>Roofing Nails (5kg)</option>
+  <option value="Wheelbarrow" {% if stock.item_name == "Wheelbarrow" %}selected{% endif %}>Wheelbarrow</option>
+  <option value="Wire Mesh" {% if stock.item_name == "Wire Mesh" %}selected{% endif %}>Wire Mesh</option>
+  <option value="Barbed Wire High Tensile" {% if stock.item_name == "Barbed Wire High Tensile" %}selected{% endif %}>Barbed Wire High Tensile</option>
+  <option value="Barbed Wire Low Tensile" {% if stock.item_name == "Barbed Wire Low Tensile" %}selected{% endif %}>Barbed Wire Low Tensile</option>
+  <option value="Iron Sheets" {% if stock.item_name == "Iron Sheets" %}selected{% endif %}>Iron Sheets</option>
+  
+</select>
+
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Quantity</label>
+      <input type="number" class="form-control" name="quantity" value="{{ stock.quantity }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Unit Price</label>
+      <input type="number" step="0.01" class="form-control" name="unit_price" value="{{ stock.unit_price }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Selling Price</label>
+      <input type="number" step="0.01" class="form-control" name="selling_price" value="{{ stock.selling_price }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" name="date" value="{{ stock.date }}">
+    </div>
+    
+    
+    <div class="mb-3">
+  <label class="form-label">Specification</label>
+  <select class="form-select" name="specification">
+    <option value="CEM II/N" {% if stock.specification == "CEM II/N" %}selected{% endif %}>CEM II/N</option>
+    <option value="CEM III/N" {% if stock.specification == "CEM III/N" %}selected{% endif %}>CEM III/N</option>
+    <option value="10mm" {% if stock.specification == "10mm" %}selected{% endif %}>10mm</option>
+    <option value="12mm" {% if stock.specification == "12mm" %}selected{% endif %}>12mm</option>
+    <option value="16mm" {% if stock.specification == "16mm" %}selected{% endif %}>16mm</option>
+    <option value="1 inch" {% if stock.specification == "1 inch" %}selected{% endif %}>1 inch</option>
+    <option value="3 inch" {% if stock.specification == "3 inch" %}selected{% endif %}>3 inch</option>
+    <option value="4 inch" {% if stock.specification == "4 inch" %}selected{% endif %}>4 inch</option>
+    <option value="5 inch" {% if stock.specification == "5 inch" %}selected{% endif %}>5 inch</option>
+    <option value="5kg" {% if stock.specification == "5kg" %}selected{% endif %}>Roofing Nails 5kg</option>
+    <option value="wheelbarrow" {% if stock.specification == "Wheelbarrow" %}selected{% endif %}>wheelbarrow</option>
+    <option value="Wire Mesh" {% if stock.specification == "Wire Mesh" %}selected{% endif %}>Wire Mesh</option>
+    <option value="High Tensile" {% if stock.specification == "High Tensile" %}selected{% endif %}>High Tensile</option>
+    <option value="Low Tensile" {% if stock.specification == "Low Tensile" %}selected{% endif %}>Low Tensile</option>
+    <option value="Gauge 28" {% if stock.specification == "Gauge 28" %}selected{% endif %}>Gauge 28</option>
+    <option value="Gauge 30" {% if stock.specification == "Gauge 30" %}selected{% endif %}>Gauge 30</option>
+    <option value="Gauge 32" {% if stock.specification == "Gauge 32" %}selected{% endif %}>Gauge 32</option>
+  </select>
+</div>
+
+    <div class="mb-3">
+  <label class="form-label">Payment</label>
+  <select class="form-select" name="payment">
+    <option value="Cash" {% if stock.payment == "Cash" %}selected{% endif %}>Cash</option>
+    <option value="Credit" {% if stock.payment == "Credit" %}selected{% endif %}>Credit</option>
+    <option value="Mobile" {% if stock.payment == "Mobile" %}selected{% endif %}>Mobile Money</option>
+  </select>
+</div>
+
+    
+    <button type="submit" class="btn btn-primary">Update Stock</button>
+    <a href="{% url 'stock_table' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

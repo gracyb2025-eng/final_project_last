@@ -1,0 +1,15 @@
+{% extends 'base_stock.html' %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+  <h2>Delete Stock Item</h2>
+  <div class="alert alert-danger">
+    Are you sure you want to delete <strong>{{ stock.item_name }}</strong>?
+  </div>
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'stock_table' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

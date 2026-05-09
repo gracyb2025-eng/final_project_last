@@ -1,0 +1,18 @@
+{% block content %}
+<div class="container mt-5 pt-5">
+  <h2>Stock Item Details</h2>
+  <div class="card" style="width: 30rem;">
+    <div class="card-body">
+      <h5 class="card-title">{{ stock.item_name }}</h5>
+      <p><strong>Quantity:</strong> {{ stock.quantity }}</p>
+      <p><strong>Unit Price:</strong> UGX {{ stock.unit_price }}</p>
+      <p><strong>Selling Price:</strong> UGX {{ stock.selling_price }}</p>
+      <p><strong>Date:</strong> {{ stock.date }}</p>
+      <p><strong>Supplier:</strong> {{ stock.supplier }}</p>
+      <p><strong>Specification:</strong> {{ stock.specification }}</p>
+      <p><strong>Payment:</strong> {{ stock.payment }}</p>
+      <a href="{% url 'stock_table' %}" class="btn btn-secondary">Back to Stock List</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
